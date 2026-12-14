@@ -70,11 +70,14 @@ jobs:
         working-directory: web
         run: |
           uvicorn app.main:app --host 127.0.0.1 --port 8090 > /tmp/api.log 2>&1 &
-          for i in $(seq 1 30); do
-            if curl -fs http://127.0.0.1:8090/api/health > /tmp/health.json; then break; fi
+          ok=""
+          for i in $(seq 1 60); do
+            if curl -fs http://127.0.0.1:8090/api/health -o /tmp/health.json; then ok=1; break; fi
             sleep 1
           done
-          cat /tmp/health.json || { cat /tmp/api.log; exit 1; }
+          cat /tmp/api.log
+          test -n "$ok" || { echo "API did not answer"; exit 1; }
+          cat /tmp/health.json
           grep -q '"database":"connected"' /tmp/health.json
 
   build:
