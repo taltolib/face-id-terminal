@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
-from app.core.security import require_admin, require_super_scope
+from app.core.security import require_super_scope
 from app.db.session import get_db
 from app.db.models import AuditLog
 

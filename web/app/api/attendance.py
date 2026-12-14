@@ -1,12 +1,12 @@
-from datetime import date, datetime, time
+from datetime import date, time
 from typing import Optional
 from decimal import Decimal
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
-from app.core.security import (require_viewer, require_admin, get_current_user_payload, Scope, get_scope,
+from app.core.security import (require_viewer, get_current_user_payload, Scope, get_scope,
                                require_super_scope)
 from app.db.session import get_db
 from datetime import timedelta
