@@ -1,10 +1,10 @@
 from typing import Optional, List
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.core.security import require_admin, get_password_hash, get_current_user_payload, ROLES, require_super_scope
+from app.core.security import get_password_hash, get_current_user_payload, ROLES, require_super_scope
 from app.db.session import get_db
 from app.db.models import Admin, ConfigVersion
 from app.services.audit import log_audit

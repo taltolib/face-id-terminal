@@ -1,11 +1,11 @@
 from datetime import date, datetime, timedelta
 from typing import Dict, Any, Optional
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.core.config import settings as app_settings
-from app.core.security import require_admin, get_current_user_payload, require_super_scope
+from app.core.security import get_current_user_payload, require_super_scope
 from app.db.session import get_db
 from app.db.models import AppSetting, CalendarDay
 from app.services.audit import log_audit

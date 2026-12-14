@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from app.core.security import require_admin, get_current_user_payload, require_super_scope
+from app.core.security import get_current_user_payload, require_super_scope
 from app.db.session import get_db
 from app.db.models import Chat, ConfigVersion
 from app.services.audit import log_audit

@@ -6,7 +6,7 @@ import time
 from typing import Optional
 from urllib.parse import parse_qsl
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, status, Response, Request
+from fastapi import APIRouter, Depends, HTTPException, status, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 

@@ -2,14 +2,14 @@ import calendar
 from datetime import time, date, datetime
 from typing import Optional
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, or_, text
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.security import require_viewer, require_admin, get_current_user_payload, Scope, get_scope
 from app.db.session import get_db
-from app.db.models import Employee, ConfigVersion, DailyAttendance, AttendanceAdjustment, Attendance
+from app.db.models import Employee, ConfigVersion, DailyAttendance
 from app.services.audit import log_audit
 from app.services.branches import branch_of, device_no, branches_filter
 

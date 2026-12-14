@@ -1,8 +1,7 @@
 import logging
 from datetime import date, datetime, time, timedelta
-from typing import Optional, Set
-from zoneinfo import ZoneInfo
-from sqlalchemy import func, and_, select, or_
+from typing import Set
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.postgresql import insert
 
@@ -69,7 +68,6 @@ def rebuild(db: Session, day_from: date, day_to: date) -> dict:
         cal_day = db.query(CalendarDay).filter(CalendarDay.day == cur_day).first()
         is_workday = True
         is_holiday = False
-        is_weekend = False
 
         if cal_day:
             is_workday = cal_day.is_workday
@@ -78,7 +76,6 @@ def rebuild(db: Session, day_from: date, day_to: date) -> dict:
         else:
             if cur_day.weekday() in weekend_days:
                 is_workday = False
-                is_weekend = True
 
         # 2. Ushbu kundagi xom attendance yozuvlarini olish
         raw_events = (

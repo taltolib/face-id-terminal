@@ -14,7 +14,6 @@ from datetime import datetime, date, time, timedelta
 from zoneinfo import ZoneInfo
 
 import requests
-import psycopg2
 from psycopg2.pool import ThreadedConnectionPool
 from requests.auth import HTTPDigestAuth
 from flask import Flask, request

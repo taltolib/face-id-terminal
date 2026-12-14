@@ -4,10 +4,9 @@ import threading
 from datetime import date, datetime, time, timedelta
 from typing import Optional, Tuple
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.styles import Font, PatternFill, Alignment
 from sqlalchemy.orm import Session
 
-from app.core.config import settings
 from app.db.models import Employee, DailyAttendance, AttendanceAdjustment, Attendance
 from app.services.branches import branch_of, device_no, branches_filter
 
